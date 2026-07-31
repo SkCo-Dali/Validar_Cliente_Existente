@@ -153,4 +153,25 @@ az functionapp keys list --name AzFn-ValidaClienteSac -g RG-SkCoAreaSAC-Prd --qu
 ```
 
 La Logic App de Consumo del mismo RG invoca con esa key en `?code=` (o header
-`x-functions-key`).
+`x-functions-key`, recomendado para no dejar el secreto en la URL).
+
+## CI/CD (GitHub Actions)
+
+Repo: `SkCo-Dali/Validar_Cliente_Existente`. El workflow
+[.github/workflows/deploy.yml](.github/workflows/deploy.yml) despliega en cada
+push a `main` (o manualmente con *Run workflow*).
+
+Autenticación por **OIDC sin secretos de larga vida** (el SCM basic auth está
+deshabilitado en la app, por eso no se usa publish profile):
+
+- **Identidad:** User-Assigned Managed Identity `id-gh-validar-cliente` con
+  credencial federada para `main` y rol **Contributor** scoped solo a la Function App.
+- **Variables del repo** (no son secretos): `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`,
+  `AZURE_SUBSCRIPTION_ID`.
+- El job hace `azure/login@v2` (OIDC) y luego
+  `func azure functionapp publish AzFn-ValidaClienteSac --python --build remote`.
+
+> **Nota OIDC (org SkCo-Dali):** la organización personaliza el *subject claim*
+> incluyendo los IDs numéricos de org y repo, con el formato
+> `repo:SkCo-Dali@<orgId>/<repo>@<repoId>:ref:refs/heads/main`. La credencial
+> federada en Entra debe usar exactamente ese subject, o falla con `AADSTS700213`.
