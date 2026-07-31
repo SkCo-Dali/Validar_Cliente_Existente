@@ -1,0 +1,13 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "BLOB_ACCOUNT_NAME_HISTORICOCLIENTE": "skcolinsightsprdsa",
+    "BLOB_CONTAINER_NAME_HISTORICOCLIENTE": "crskcol001",
+    "BLOB_PATH_HISTORICOCLIENTE": "Silver/DataEngineering/BaseMadre/HistoricoClienteMasReciente/HistoricoClienteMasReciente.parquet",
+    "BLOB_SAS_TOKEN_HISTORICOCLIENTE": "<pegar-el-SAS-de-solo-lectura-del-.env-de-DaliLM-Backend>",
+    "CLIENTES_CACHE_TTL_SECONDS": "21600",
+    "BLOB_DOWNLOAD_CONCURRENCY": "4"
+  }
+}

@@ -1,0 +1,7 @@
+azure-functions==1.23.0
+fastapi==0.115.12
+pydantic==2.9.2
+pandas==2.2.3
+pyarrow==20.0.0
+azure-storage-blob==12.25.1
+python-dotenv==1.0.1

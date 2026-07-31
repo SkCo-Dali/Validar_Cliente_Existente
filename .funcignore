@@ -1,0 +1,11 @@
+.git*
+.env
+.env.example
+.venv
+venv
+local.settings.json
+local.settings.json.example
+__pycache__
+.pytest_cache
+tests
+README.md

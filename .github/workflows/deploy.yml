@@ -1,0 +1,47 @@
+name: Deploy to Azure Functions
+
+# Despliega la Function App de Consumo AzFn-ValidaClienteSac cuando se hace
+# push a main (o manualmente). Autenticación por OIDC (identidad federada),
+# sin secretos de larga vida: el SCM basic auth está deshabilitado en la app.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "tests/**"
+      - ".gitignore"
+  workflow_dispatch:
+
+env:
+  AZURE_FUNCTIONAPP_NAME: AzFn-ValidaClienteSac
+  PYTHON_VERSION: "3.11"
+
+permissions:
+  id-token: write   # requerido para pedir el token OIDC
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Instalar Azure Functions Core Tools
+        run: npm i -g azure-functions-core-tools@4 --unsafe-perm true
+
+      - name: Login en Azure (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Publicar (build remoto Oryx)
+        run: func azure functionapp publish ${{ env.AZURE_FUNCTIONAPP_NAME }} --python --build remote
